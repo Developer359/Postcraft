@@ -1,0 +1,28 @@
+{
+  "research": {
+    "problem_title": "JSON Parse Failures in LLM Agents",
+    "simple_explanation": "When you ask an AI model to return structured JSON for your code to use, it occasionally adds extra conversational filler or breaks the syntax. This causes your automation pipeline to crash instantly with a syntax error.",
+    "why_naive_fails": "Developers usually wrap the API call in a basic try-catch block or assume the model will follow formatting rules 100% of the time. When the model outputs markdown code blocks or explanatory text alongside the JSON, standard parsers fail and break the entire workflow.",
+    "the_fix": "Enforce strict schema constraints using native provider parameters like OpenAI JSON mode, implement a lightweight fallback regex sanitizer to strip markdown wrappers, and add a self-correcting validation loop that sends the parse error back to the model for an automatic fix."
+  },
+  "topic": {
+    "candidates": [
+      "Stop letting LLM JSON parse failures crash pipelines",
+      "How to fix broken JSON outputs from LLMs",
+      "Building a self-healing JSON parser for AI agents",
+      "Why standard try-catch blocks fail for LLM JSON",
+      "Enforcing strict JSON schemas in production LLM apps"
+    ],
+    "why_winner_was_chosen": "It directly contrasts the common naive approach with a concrete, multi-layered architectural solution that fits perfectly into a technical diagram.",
+    "selected_topic": {
+      "topic_title": "Stop letting LLM JSON parse failures crash pipelines",
+      "hook_line": "Your AI agent pipeline is probably crashing because you are trusting LLMs to output valid JSON on the first try.",
+      "post_angle": "We break down why basic try-catch blocks fail on markdown wrappers, and how combining native schema constraints with a self-correcting retry loop fixes 99% of parsing errors.",
+      "comment_question": "How do you currently handle malformed JSON responses in your agent loops?"
+    }
+  },
+  "prompt": {
+    "image_prompt": "A clean, dark-mode technical diagram with a 4:5 aspect ratio, designed for a developer LinkedIn post. Background is a dark slate-black (#0f172a). Top headline in bold white typography: 'Stop letting LLM JSON parse failures crash pipelines'. Below, a two-column comparison or workflow layout using crisp container boxes and sharp lines. Left side (Naive Approach) shows a red-tinted box labeled 'Basic Try/Catch' failing on markdown wrappers with an error output. Right side (The Fix) uses a striking cyan (#06b6d4) accent color for a 3-step pipeline: '1. Native JSON Mode' -> '2. Regex Sanitizer' -> '3. Self-Correcting Loop'. Minimalist white labels, clear directional arrows, professional technical aesthetic, no 3D elements, high contrast."
+  },
+  "errors": {}
+}
